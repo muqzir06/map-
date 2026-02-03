@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery - Locations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%);
+            min-height: 100vh;
+            padding: 20px;
+         
+        }
+          
+        /* Page Title Animation */
+        .page-title {
+            text-align: center;
+            color: #FF8C00;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            animation: slideDown 0.6s ease-out, glow 3s ease-in-out infinite;
+            
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 140, 0, 0.5), 0 0 20px rgba(255, 140, 0, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 140, 0, 0.8), 0 0 40px rgba(255, 140, 0, 0.6);
+            }
+        }
+
+        /* Container */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px;
+              
+        }
+
+        /* 1. Card Container - Zomato Style */
+        .location-card {
+            width: 350px;
+            background: #1A1A1A;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 140, 0, 0.1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            animation: popIn 0.6s ease-out;
+            position: relative;
+            
+            
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .location-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(255, 140, 0, 0.3), 0 0 40px rgba(255, 140, 0, 0.2);
+            border-color: #FF8C00;
+        }
+
+        /* 2. Image Header with Overlay */
+        .location-image {
+            width: 100%;
+            height: 200px;
+            background-image: url('https://images.unsplash.com/photo-1504674900968-1b3ea6c1a4e4?auto=format&fit=crop&w=400');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            
+        }
+
+        .location-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.2) 0%, rgba(255, 165, 0, 0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .location-card:hover .location-image::before {
+            opacity: 1;
+        }
+
+        .image-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #FF8C00;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(255, 140, 0, 0.7);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(255, 140, 0, 0);
+            }
+        }
+
+        /* 3. Content Area */
+        .location-info {
+            padding: 20px;
+        }
+
+        .location-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+            transition: color 0.3s ease;
+        }
+
+        .location-card:hover .location-name {
+            color: #FF8C00;
+        }
+
+        .location-status {
+            display: inline-block;
+            color: #8B6914;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            49%,
+            100% {
+                opacity: 1;
+                color: #FF8C00;
+            }
+
+            50%,
+            99% {
+                opacity: 0.6;
+                color: #FFA500;
+            }
+        }
+
+        .rating-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .rating-star {
+            color: #FFB84D;
+            font-size: 16px;
+        }
+
+        .rating-number {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .address-text {
+            color: #d0d0d0;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .location-card:hover .address-text {
+            color: #FF8C00;
+        }
+
+        /* Distance and Delivery Time */
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .info-label {
+            color: #9c9c9c;
+            font-size: 11px;
+        }
+
+        .info-value {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        /* 4. The Map Button - Golden Orange */
+        .map-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(135deg, #FF8C00 0%, #FFA500 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .map-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .map-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 140, 0, 0.4);
+            background: linear-gradient(135deg, #FFA500 0%, #FFB84D 100%);
+        }
+
+        .map-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(255, 140, 0, 0.3);
+        }
+
+        .map-button-text {
+            position: relative;
+            z-index: 1;
+        }
+        .location-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: -33%;
+        }
+        .location-container-2 {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: -33%;
+            margin-left: 70%;
+        }
+        /* Alternative button - Golden Brown (Food themed) */
+        .order-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(135deg, #FFB84D 0%, #FFA500 100%);
+            color: #fff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(255, 184, 77, 0.3);
+        }
+
+        .order-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 184, 77, 0.4);
+            background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+        }
+
+        /* Delivery Badge */
+        .delivery-badge {
+            display: inline-block;
+            background: #FFF8E7;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #8B6914;
+            margin-bottom: 12px;
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="location-card">
+        <div class="location-image"></div>
+
+        <div class="location-info">
+            <div class="location-name">Downtown Branch</div>
+            <div class="location-status">● Open Now</div>
+
+            <p class="address-text">
+                123 Business Ave, Suite 400<br>
+                New York, NY 10001
+            </p>
+
+            <a href="https://muqzir-portfolio.netlify.app" target="_blank" class="map-button">
+                View on Google Maps
+            </a>
+        </div>
+    </div>
+<div class="location-container">
+    <div class="location-card">
+        <div class="location-image"></div>
+
+        <div class="location-info">
+            <div class="location-name">Downtown Branch</div>
+            <div class="location-status">● Open Now</div>
+
+            <p class="address-text">
+                123 Business Ave, Suite 400<br>
+                New York, NY 10001
+            </p>
+
+            <a href="https://muqzir-new-portfolio.netlify.app" target="_blank" class="map-button">
+                View on Google Maps
+            </a>
+        </div>
+    </div>
+</div>
+    
+
+<div class="location-container-2">
+    <div class="location-card">
+        <div class="location-image"></div>
+
+        <div class="location-info">
+            <div class="location-name">Downtown Branch</div>
+            <div class="location-status">● Open Now</div>
+
+            <p class="address-text">
+                123 Business Ave, Suite 400<br>
+                New York, NY 10001
+            </p>
+
+            <a href="https://mahi-game1.netlify.app/" target="_blank" class="map-button">
+                View on Google Maps
+            </a>
+        </div>
+    </div>
+</div>
+    
+
+
+    
+</body>
+
+</html>
